@@ -4,11 +4,11 @@ The smallest release that is useful. Written in step 4. Refer to stories by thei
 
 ## Lead platform
 
-> Web, iOS or Android first, and why.
+> Web, iOS or Android first, and why. If the API comes first, say what will decide the first app.
 
 ## Must have
 
-> The product does not work without these.
+> The product does not work without these. Include what they depend on, such as sign-in and a way to enter data. If people create accounts, decide here when password reset and account deletion arrive. Both app stores require deletion.
 
 ## Should have
 
@@ -25,4 +25,4 @@ The smallest release that is useful. Written in step 4. Refer to stories by thei
 ## Done when
 
 - [ ] Removing any must-have would break the core task
-- [ ] The lead platform is decided
+- [ ] The lead platform is decided, or the API comes first

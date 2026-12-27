@@ -14,10 +14,12 @@ docs/README.md gets a status row for each document added later. Its other text
 is left alone.
 
   uv run --script scripts/scaffold.py --list
-  uv run --script scripts/scaffold.py ../my-project --app web --with DATA_MODEL.md
+  uv run --script scripts/scaffold.py ../my-project --app web --app api \\
+      --with openapi.yaml --with DATA_MODEL.md --feature 001-sign-in
 """
 
 import argparse
+import itertools
 import json
 import re
 import sys
@@ -33,6 +35,7 @@ ENTRY = re.compile(r"^((?:│   |    )*)[├└]── (\S+)\s*([●○]?)\s*(.*
 ACRONYMS = {"PRD", "MVP", "AGENTS"}
 # Claude Code imports the shared instructions, so they live in one file.
 CLAUDE_MD = "@AGENTS.md\n"
+PLATFORM_TITLES = {"Web": "web", "iOS": "ios", "Android": "android"}
 
 
 class Entry(NamedTuple):
@@ -139,24 +142,47 @@ def status_row(entry, present):
     return f"| {name} | Optional: {entry.note} | | |"
 
 
+def row_name(line):
+    """Return (document, has a file) for a status row, else None. Cells may be padded by a formatter."""
+    cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+    if not line.lstrip().startswith("|") or len(cells) < 2:
+        return None
+    link = re.match(r"\[([^\]]+)\]\(", cells[0])
+    if link:
+        return link[1], True
+    return (cells[0], False) if cells[1].startswith("Optional:") else None
+
+
+def keep_apps(text, apps):
+    """Drop task sections for platforms the project does not have, then renumber."""
+    if apps:
+        for title, app in PLATFORM_TITLES.items():
+            if app not in apps:
+                text = re.sub(rf"^## {title}\n.*?(?=^## )", "", text, flags=re.M | re.S)
+    numbers = itertools.count(1)
+    return re.sub(r"^- \[ \] T\d+:", lambda _: f"- [ ] T{next(numbers)}:", text, flags=re.M)
+
+
 def is_document(entry):
     return entry.path.startswith("docs/") and not entry.is_dir and entry.path != INDEX
 
 
-def update_index(path, added, dry_run):
+def update_index(path, entries, added, dry_run):
     """Give newly added documents a status row in an index that already exists."""
     lines = path.read_text(encoding="utf-8").splitlines()
     changed = 0
     for entry in added:
         row = status_row(entry, True)
         name = entry.path[len("docs/"):]
-        if any(line.startswith(f"| [{name}](") for line in lines):
+        named = [row_name(line) for line in lines]
+        if (name, True) in named:
             continue
-        optional = [i for i, line in enumerate(lines) if line.startswith(f"| {name} | Optional:")]
+        optional = [i for i, found in enumerate(named) if found == (name, False)]
         if optional:
             lines[optional[0]] = row
         else:
-            rows = [i for i, line in enumerate(lines) if line.startswith("| [")]
+            known = {e.path[len("docs/"):] for e in entries if is_document(e)}
+            rows = [i for i, found in enumerate(named) if found and found[0] in known]
             if not rows:
                 return  # the table was removed or rewritten, so leave the file alone
             lines.insert(rows[-1] + 1, row)
@@ -192,6 +218,8 @@ def scaffold(root, entries, chosen, feature, dry_run):
     index = root / INDEX
     had_index = index.is_file()
     parents = {e.path.rpartition("/")[0] for e in chosen}
+    apps = {e.path.split("/")[1] for e in chosen if e.kind == "app"}
+    apps |= {e.path.split("/")[1] for e in entries if e.kind == "app" and (root / e.path).is_dir()}
     added = []
     for entry in chosen:
         path = root / entry.path.replace(FEATURE, feature)
@@ -209,7 +237,10 @@ def scaffold(root, entries, chosen, feature, dry_run):
                 text = "# Documentation index\n\n{{status_table}}\n"
             write(path, fill(text, root.name, status_table="\n".join(rows)))
         elif not entry.is_dir:
-            if write(path, content(entry, root.name, feature)) and is_document(entry):
+            text = content(entry, root.name, feature)
+            if path.name == "tasks.md":
+                text = keep_apps(text, apps)
+            if write(path, text) and is_document(entry):
                 added.append(entry)
         elif entry.kind == "app":
             template = TEMPLATES / entry.path / "AGENTS.md"
@@ -228,7 +259,7 @@ def scaffold(root, entries, chosen, feature, dry_run):
                 # Git does not track empty folders, so leave a placeholder.
                 write(path / ".gitkeep", "")
     if had_index and added:
-        update_index(index, added, dry_run)
+        update_index(index, entries, added, dry_run)
     verb = "Would create" if dry_run else "Created"
     print(f"{verb} {created} file(s), skipped {skipped} existing, in {root}")
 

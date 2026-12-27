@@ -18,9 +18,9 @@ How we know the product works. Written in step 3, tracked from launch.
 
 ## Events
 
-| Event | When it fires | Properties |
-| --- | --- | --- |
-| | | |
+| Event | When it fires | Properties | Added by feature |
+| --- | --- | --- | --- |
+| | | | |
 
 ## Done when
 

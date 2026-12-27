@@ -23,5 +23,7 @@ Instructions for work inside `apps/{{app}}/`. The rules in the root `AGENTS.md` 
 
 ## Before you finish
 
+- Run the calculation and logic tests. Keep that code apart from the screens, for native apps in a plain Kotlin module, so that Gradle can test it without the Android SDK.
+- Building the app and testing its screens need the Android SDK. Without it, say that they have not been built, and include the app module in the Gradle build only when an SDK is found, so that the other tests still run.
 - Test on the devices and versions listed in `docs/05-quality/TEST_PLAN.md`.
 - Check the loading, empty, error and success states.

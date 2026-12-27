@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: networth-android-first
+expected_outcome: |
+  A networth project with honest documents and a tested overview feature, android first.

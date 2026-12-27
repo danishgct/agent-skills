@@ -1,6 +1,6 @@
 # Privacy
 
-What we collect and why. This feeds the public privacy policy and the app store forms. It is not legal advice.
+What we collect and why. This feeds the public privacy policy and the app store forms. It is not legal advice. Started in step 8, completed before launch.
 
 ## Data we collect
 

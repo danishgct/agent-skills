@@ -22,40 +22,43 @@ This skill's folder is the one that contains this file. Commands below write it 
 
 ## Start a project
 
-1. Ask these together, leaving out what the user has already said. Do not guess the answers.
+1. Ask these together, leaving out what the user has already said, and wait for the answers before you create anything. Do not guess. If their idea strongly implies an answer, state it and ask them to correct it.
    - What is the idea, in a sentence or two?
-   - What is the project called, and where should its folder go? The folder name becomes the project name.
-   - Which platform comes first: web, iOS or Android?
-   - Does it need a backend? Will it store data?
-   - Will it have accounts, payments or personal data?
+   - What is the project called, and where should its folder go? The folder name becomes the project name. If they have no preference, suggest a new folder inside the current one.
+   - Which comes first: web, iOS, Android, or the API without an app?
+   - Does it need a backend (a server, for example to keep data the same on several devices), or does data stay on the device? Will it store data?
+   - Will people sign in? Will it take payments or hold personal data?
    - Solo or team? Will the repository be public?
 
-   "Not decided yet" is a fine answer. Leave that part out, because it can be added later.
+   Apart from the name and folder, "not decided yet" is a fine answer. Leave that part out, because it can be added later.
 
 2. Turn the answers into options:
 
    | Answer | Option |
    | --- | --- |
-   | First platform | `--app web`, `--app ios` or `--app android` |
+   | Comes first | `--app web`, `--app ios`, `--app android`, or `--app api` for the API alone |
    | Needs a backend | `--app api --with openapi.yaml` |
    | Stores data | `--with DATA_MODEL.md` |
-   | Accounts, payments or personal data | `--with THREAT_MODEL.md` |
+   | Sign-in, payments or personal data, including location | `--with THREAT_MODEL.md` |
    | iOS or Android comes first | `--with STORE_LISTING.md` |
    | Team | `--with .github` |
    | Public repository | `--with SECURITY.md` |
+   | First feature already known | `--feature 001-short-name` |
+
+   Each option takes one value, so repeat it for more.
 
    `--list` shows every optional entry. Use `--all` only if the user asks for everything.
 
 3. Preview, then create:
 
    ```
-   python3 <skill>/scripts/scaffold.py <target> --app web --dry-run
-   python3 <skill>/scripts/scaffold.py <target> --app web
+   python3 <skill>/scripts/scaffold.py <target> --app web --app api --with openapi.yaml --with DATA_MODEL.md --dry-run
+   python3 <skill>/scripts/scaffold.py <target> --app web --app api --with openapi.yaml --with DATA_MODEL.md
    ```
 
    If the target already has files, show the user the preview and get their agreement before creating.
 
-4. Tell the user what was created, then go to **Continue a project**. Use the idea they gave you to begin `docs/01-discovery/PRODUCT_VISION.md`.
+4. If the folder is not in a git repository, offer to run `git init`. If they are not there to answer, leave it and mention it at the end. Tell the user what was created, then go to **Continue a project**. Use the idea they gave you to begin `docs/01-discovery/PRODUCT_VISION.md`.
 
 ## Continue a project
 
@@ -64,6 +67,25 @@ This skill's folder is the one that contains this file. Commands below write it 
 3. Read the documents for that step. Lines starting with `>` are prompts nobody has answered yet.
 4. Ask the user for what only they know, a few questions at a time. Draft the rest from their answers and from research, with sources. Never invent interviews, metrics or test results.
 5. Set the finished draft's status to `Draft` in `docs/README.md`, then show how the step does against its check. The user approves documents and moves to the next step, not you.
+6. When you stop, tell the user what works and how it was tested, what is untested or missing, and what you need from them.
+
+### When the user wants to move faster
+
+If they ask for several steps at once, approve in advance or waive checks, go ahead and do what they asked. Then:
+
+- Set finished documents to `Approved` with "in advance" and the date, so nobody later thinks they were read. Keep a document as `Draft` if it is only started or holds a decision they still have to make, such as accepting a security risk.
+- Record each waived check in `docs/README.md` under "Skipped or deferred". If that leaves a document with nothing to hold, set it to `Waived` and write one line in it that says it was not done. VALIDATION_REPORT still records the decision to go on. Do not fill the other sections with substitutes.
+- If a check fails that they did not waive, such as the gap in the market, list it there too and put it near the top of your report.
+- Still do what needs no users, such as looking up competitors, and say plainly if you find a reason to stop.
+- Name the decisions they should look at first.
+
+### When the API comes first
+
+Steps 5 to 7 are about screens. Write USER_FLOWS as the calls a person's task needs, with their errors. Set SCREENS, DESIGN_SYSTEM and USABILITY_REPORT to `Deferred` until the first app, unless the user wants them now. Do the same for the choice between native and cross-platform.
+
+### When the user gives an example or figures
+
+Work it through before writing the rules. If something is counted twice, left out or contradicts the text, follow the example, write down what it implies, and ask the user about it.
 
 ## Add to a project
 

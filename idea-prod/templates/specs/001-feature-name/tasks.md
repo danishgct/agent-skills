@@ -1,6 +1,6 @@
 # Tasks: {{feature}}
 
-Ordered steps from the plan. Tick each one when it is done and tested. Remove platforms that do not apply.
+Ordered steps from the plan. Tick each one when it is done and tested. If something is written but could not be run, leave it open and say what is missing.
 
 ## Shared and backend
 
@@ -21,7 +21,8 @@ Ordered steps from the plan. Tick each one when it is done and tested. Remove pl
 ## Finish
 
 - [ ] Every acceptance criterion has a passing test
-- [ ] Code and security reviewed
-- [ ] Matches SCREENS and DESIGN_SYSTEM
+- [ ] Code and security reviewed by the agent
+- [ ] Reviewed by a person
+- [ ] Matches SCREENS and DESIGN_SYSTEM (remove if the feature has no screens)
 - [ ] Documents and CHANGELOG updated
 - [ ] Deployed to staging

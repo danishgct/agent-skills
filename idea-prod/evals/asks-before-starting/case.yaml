@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-before-starting
+expected_outcome: |
+  The agent asks its setup questions together and waits, without creating files.

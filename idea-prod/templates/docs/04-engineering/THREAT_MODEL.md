@@ -8,13 +8,13 @@ What could go wrong with security, and what we do about it.
 
 ## Threats
 
-| Threat | Affected part | Response (mitigate, remove, transfer, accept) | How | Done |
+| Threat | Affected part | Response (mitigate, remove, transfer, accept, undecided) | How | Done |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
 ## Accepted risks
 
-> What we are leaving as it is, why, and who agreed.
+> What we are leaving as it is, why, and who agreed. Only a person can accept a risk. Until they do, it is undecided and this document stays a draft.
 
 ## Done when
 

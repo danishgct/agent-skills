@@ -37,4 +37,4 @@ How the system is built. Written in step 8. Reasons for major choices go in `adr
 ## Done when
 
 - [ ] Every must-have feature has a home
-- [ ] Every major choice has an ADR, starting with native or cross-platform
+- [ ] Every major choice has an ADR, starting with native or cross-platform. If no mobile app is planned yet, the choice is listed as deferred in `docs/README.md`

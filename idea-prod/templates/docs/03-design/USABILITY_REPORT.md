@@ -4,7 +4,7 @@ What happened when people used the prototype. Written in step 7.
 
 ## Prototype
 
-> Link to the prototype and the assumptions it tests.
+> Link to the prototype and the assumptions it tests. A clickable HTML page in this folder is enough.
 
 ## Participants
 

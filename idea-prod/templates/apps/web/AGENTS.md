@@ -23,4 +23,5 @@ Instructions for work inside `apps/{{app}}/`. The rules in the root `AGENTS.md` 
 ## Before you finish
 
 - Test in the browsers listed in `docs/05-quality/TEST_PLAN.md`.
+- Run the production build and look at each changed page, narrow and wide, light and dark.
 - Check the loading, empty, error and success states.

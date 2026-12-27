@@ -23,5 +23,7 @@ Instructions for work inside `apps/{{app}}/`. The rules in the root `AGENTS.md` 
 
 ## Before you finish
 
+- Run the calculation and logic tests. Keep that code apart from the screens, for native apps in a Swift package without UIKit or SwiftUI, so that `swift test` can run it without Xcode.
+- Building the app and testing its screens need a Mac with Xcode. Without one, say that they have not been built, and describe the project in a file a generator such as XcodeGen can read, not in a hand-written `.xcodeproj`.
 - Test on the devices and versions listed in `docs/05-quality/TEST_PLAN.md`.
 - Check the loading, empty, error and success states.

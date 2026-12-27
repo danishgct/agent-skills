@@ -10,13 +10,19 @@ What this feature does. No technical design here.
 
 > What the user can do and what the system does, including errors and empty states.
 
+## Depends on
+
+> What must exist first, such as sign-in, or a way for people to enter their own data. Say whether this feature includes it or which feature does.
+
 ## Acceptance criteria
+
+> Tick one when its test passes. If the test cannot run here, leave it open and say why.
 
 - [ ] AC-1: Given..., when..., then...
 
 ## Screens
 
-> Links to the entries in SCREENS.
+> Links to the entries in SCREENS. Remove this section if the feature has none.
 
 ## Out of scope
 

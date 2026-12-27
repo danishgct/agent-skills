@@ -8,6 +8,8 @@ Every screen and its states. Written in step 6.
 | --- | --- | --- | --- | --- | --- | --- |
 | | | | | | | |
 
+> If there is no design file, link to the prototype or the screen's code.
+
 ## Platform differences
 
 > Where web, iOS and Android differ, and why.

@@ -10,6 +10,7 @@ project/
 ├── README.md                    ● what this is, how to run it
 ├── AGENTS.md                    ● shared instructions, read by Codex
 ├── CLAUDE.md                    ● for Claude Code, one line: @AGENTS.md
+├── .gitignore                   ● build output, local data and secrets to keep out of git
 ├── CHANGELOG.md                 ● what changed in each release
 ├── SECURITY.md                  ○ public repo: how to report a vulnerability
 ├── .github/                     ○ team: code owners, pull request template
@@ -60,7 +61,7 @@ project/
 │   ├── web/
 │   ├── ios/
 │   ├── android/
-│   └── api/                     the backend (each app has its own AGENTS.md and CLAUDE.md)
+│   └── api/                     the backend (each app has its own AGENTS.md and CLAUDE.md); can come first, before any app
 ├── packages/                    ○ code shared between apps
 ├── infrastructure/              ○ infrastructure defined as code
 └── tests/

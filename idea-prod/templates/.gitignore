@@ -1,0 +1,37 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+local.properties
+
+# Local data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+
+# Dependencies and build output. Add what your stack needs.
+node_modules/
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.build/
+.swiftpm/
+.gradle/
+.kotlin/
+DerivedData/
+xcuserdata/
+test-results/
+playwright-report/
+*.log
+
+# Editors and operating systems
+.idea/
+*.iml
+.DS_Store
