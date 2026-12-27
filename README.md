@@ -1,6 +1,6 @@
-# Generic Skills
+# Ship Skills
 
-Agent skills for Claude Code and Codex.
+Agent skills for Claude Code and Codex that help you take a product from idea to shipped.
 
 ## Skills
 
