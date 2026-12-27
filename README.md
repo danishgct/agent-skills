@@ -1,4 +1,4 @@
-# Ship Skills
+# Agent Skills
 
 Agent skills for Claude Code and Codex that help you take a product from idea to shipped.
 
