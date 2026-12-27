@@ -1,10 +1,35 @@
-# Mobile Agent Skills
+# Generic Skills
 
-Agent skills for building mobile apps with Claude Code and Codex.
+Agent skills for Claude Code and Codex.
 
-> **Status:** Early days. No skills have been published yet. See [PROPOSED_SKILLS.md](PROPOSED_SKILLS.md) to suggest one.
+## Skills
 
-## Planned coverage
+| Skill | What it does |
+|---|---|
+| [idea-prod](idea-prod/SKILL.md) | Takes a product from idea to production in 12 steps: creates the project's folders and documents, then guides you through each step |
+
+## Install a skill
+
+Clone this repo, then copy the skill's folder to where your agent looks for skills. From the root of the clone:
+
+```
+# Claude Code
+mkdir -p ~/.claude/skills && cp -R idea-prod ~/.claude/skills/
+
+# Codex
+mkdir -p ~/.agents/skills && cp -R idea-prod ~/.agents/skills/
+```
+
+Then ask for it in your own words, such as "Use idea-prod to start a new product".
+
+## Change idea-prod
+
+- `idea-prod/templates/`: the wording and prompts in each generated file. Each has the same path as in the generated project. The script fills in `{{project}}`, `{{feature}}`, `{{app}}` and `{{status_table}}`.
+- `idea-prod/FOLDER_STRUCTURE.md`: which files exist, and which are core (●) or optional (○). The script reads this tree.
+
+## Planned mobile coverage
+
+No skills have been published for these yet.
 
 | Stack | Platforms |
 |---|---|
