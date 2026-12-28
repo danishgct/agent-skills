@@ -7,6 +7,7 @@ Agent skills for Claude Code and Codex that help you take a product from idea to
 | Skill | What it does |
 |---|---|
 | [idea-prod](idea-prod/SKILL.md) | Takes a product from idea to production in 12 steps: creates the project's folders and documents, then guides you through each step |
+| [elegant-rebuild](elegant-rebuild/SKILL.md) | Scraps a working but clumsy first version and rebuilds it with a simpler design, using what was learned; the first version stays on a local branch |
 
 ## Install a skill
 
@@ -20,7 +21,7 @@ mkdir -p ~/.claude/skills && cp -R idea-prod ~/.claude/skills/
 mkdir -p ~/.agents/skills && cp -R idea-prod ~/.agents/skills/
 ```
 
-Then ask for it in your own words, such as "Use idea-prod to start a new product".
+Replace `idea-prod` with the name of the skill you want. Then ask for it in your own words, such as "Use idea-prod to start a new product". For elegant-rebuild, say: "Knowing everything you know now, scrap this and implement the elegant solution."
 
 ## Change idea-prod
 
