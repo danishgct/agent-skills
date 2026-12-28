@@ -16,6 +16,14 @@ What to do when something breaks.
 
 > Restart, roll back, switch off a feature, restore a backup. Give the exact steps.
 
+## Someone may have got in
+
+> How to close access, keep the evidence, replace secrets, and who has to be told.
+
+## Requests about personal data
+
+> How someone gets a copy of their data or has it deleted if they cannot do it in the app.
+
 ## Done when
 
 - [ ] Every alert has a first step

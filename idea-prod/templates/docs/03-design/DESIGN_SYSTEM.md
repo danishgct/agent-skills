@@ -2,9 +2,13 @@
 
 Shared styles and components. Written in step 6, before the final screens.
 
+## Direction
+
+> The impression it should give, in three words that fit these users. The directions you compared and why this one won. What makes it recognisable: name, logo mark, colour, type.
+
 ## Foundations
 
-> Colour roles, type scale, spacing, corner radius, elevation, icons, motion, light and dark themes.
+> Colour roles, type scale, spacing, corner radius, elevation, icons, motion, light and dark themes. For charts: colours, labels, and the text or table that says the same.
 
 ## Components
 
@@ -14,6 +18,8 @@ Shared styles and components. Written in step 6, before the final screens.
 | Input | | | |
 | Navigation | | | |
 | Dialog | | | |
+| Chart | | | |
+| Message after an action | | | |
 
 ## Platform standards
 

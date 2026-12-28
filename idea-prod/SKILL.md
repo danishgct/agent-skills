@@ -11,6 +11,9 @@ This skill's folder is the one that contains this file. Commands below write it 
 
 - `scripts/scaffold.py` creates the files. Run it; do not create the structure by hand.
 - `FOLDER_STRUCTURE.md` is the full tree, with what each file is for. Read it when the user asks what a file is or whether they need it.
+- `scripts/capture.mjs` takes the screenshots for a design review of a web app and puts them on contact sheets. It needs Node.js and Playwright in the project. The top of the file explains its options.
+- `references/design.md` covers UX research, visual design and design review. Read it for steps 5 to 7 and whenever an interface is built or changed.
+- `references/release.md` covers staging, production, launch and the first review. Read it for steps 9 to 12.
 - `templates/` holds the content the script copies. Do not edit it while working on a project. Its `AGENTS.md` files are for generated projects, not for you now.
 
 ## Choose what to do
@@ -45,7 +48,7 @@ This skill's folder is the one that contains this file. Commands below write it 
    | Public repository | `--with SECURITY.md` |
    | First feature already known | `--feature 001-short-name` |
 
-   Each option takes one value, so repeat it for more.
+   Each option takes one value, so repeat the option for more, such as `--app web --app api`.
 
    `--list` shows every optional entry. Use `--all` only if the user asks for everything.
 
@@ -73,15 +76,25 @@ This skill's folder is the one that contains this file. Commands below write it 
 
 If they ask for several steps at once, approve in advance or waive checks, go ahead and do what they asked. Then:
 
-- Set finished documents to `Approved` with "in advance" and the date, so nobody later thinks they were read. Keep a document as `Draft` if it is only started or holds a decision they still have to make, such as accepting a security risk.
+- Set finished documents to `Approved` with "in advance" and the date, so nobody later thinks they were read. "I approve them as you finish them" is the same thing. Keep a document as `Draft` if it is only started or holds a decision they still have to make, such as accepting a security risk.
 - Record each waived check in `docs/README.md` under "Skipped or deferred". If that leaves a document with nothing to hold, set it to `Waived` and write one line in it that says it was not done. VALIDATION_REPORT still records the decision to go on. Do not fill the other sections with substitutes.
 - If a check fails that they did not waive, such as the gap in the market, list it there too and put it near the top of your report.
-- Still do what needs no users, such as looking up competitors, and say plainly if you find a reason to stop.
-- Name the decisions they should look at first.
+- Still do what needs no users, such as looking up competitors and UX research, and say plainly if you find a reason to stop.
+- If they let you go on although known problems are not accepted, go on, and leave the problems open for them.
+- List the decisions they still have to make under "Waiting for a person" in `docs/README.md`, and name the most important first in your report.
+
+### When a released product goes back a step
+
+A redesign or a new feature on a product that is already released does not start the 12 steps again.
+
+- Leave the current step where it is, and write beside it which steps are being redone and why.
+- Set each document you change back to `Draft` until it is approved again. Leave the others alone.
+- Put the change in a new folder in `specs/`, so that its acceptance criteria can be tested. If the design documents already describe it, link to them instead of repeating them.
+- Older projects may lack sections that these instructions name. Copy them from the template. The script says which ones the index lacks when you run it again.
 
 ### When the API comes first
 
-Steps 5 to 7 are about screens. Write USER_FLOWS as the calls a person's task needs, with their errors. Set SCREENS, DESIGN_SYSTEM and USABILITY_REPORT to `Deferred` until the first app, unless the user wants them now. Do the same for the choice between native and cross-platform.
+Steps 5 to 7 are about screens. Write USER_FLOWS as the calls a person's task needs, with their errors. Set UX_RESEARCH, SCREENS, DESIGN_SYSTEM and USABILITY_REPORT to `Deferred` until the first app, unless the user wants them now. Do the same for the choice between native and cross-platform.
 
 ### When the user gives an example or figures
 

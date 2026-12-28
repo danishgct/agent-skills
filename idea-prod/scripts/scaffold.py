@@ -181,11 +181,14 @@ def update_index(path, entries, added, dry_run):
         if optional:
             lines[optional[0]] = row
         else:
-            known = {e.path[len("docs/"):] for e in entries if is_document(e)}
-            rows = [i for i, found in enumerate(named) if found and found[0] in known]
+            order = [e.path[len("docs/"):] for e in entries if is_document(e)]
+            rows = [i for i, found in enumerate(named) if found and found[0] in order]
             if not rows:
                 return  # the table was removed or rewritten, so leave the file alone
-            lines.insert(rows[-1] + 1, row)
+            # After the nearest document that comes before it in the tree.
+            before = order[: order.index(name)]
+            earlier = [i for i in rows if named[i][0] in before]
+            lines.insert(earlier[-1] + 1 if earlier else rows[0], row)
         changed += 1
     if changed:
         print(f"  update  {INDEX} ({changed} status row(s))")
@@ -193,7 +196,20 @@ def update_index(path, entries, added, dry_run):
             path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def scaffold(root, entries, chosen, feature, dry_run):
+def report_old_index(path):
+    """Name what an index from an older template lacks. The script never edits its other text."""
+    template = TEMPLATES / INDEX
+    if not template.is_file():
+        return
+    text = path.read_text(encoding="utf-8")
+    wanted = re.findall(r"^## .+$", template.read_text(encoding="utf-8"), flags=re.M)
+    missing = [title for title in wanted if title not in text.splitlines()]
+    if missing:
+        names = ", ".join(title[3:] for title in missing)
+        print(f"  note    {INDEX} has no section: {names}. Copy it from {template}")
+
+
+def scaffold(root, entries, chosen, features, dry_run):
     created = skipped = 0
 
     def write(path, text):
@@ -202,7 +218,8 @@ def scaffold(root, entries, chosen, feature, dry_run):
         rel = path.relative_to(root)
         if path.exists() or path.is_symlink():
             skipped += 1
-            print(f"  skip    {rel} (exists)")
+            if path.parent == root:
+                print(f"  keep    {rel} (exists)")
             return False
         parent = next(p for p in path.parents if p.exists())
         if not parent.is_dir():
@@ -221,7 +238,8 @@ def scaffold(root, entries, chosen, feature, dry_run):
     apps = {e.path.split("/")[1] for e in chosen if e.kind == "app"}
     apps |= {e.path.split("/")[1] for e in entries if e.kind == "app" and (root / e.path).is_dir()}
     added = []
-    for entry in chosen:
+    work = [(e, f) for e in chosen for f in (features if FEATURE in e.path else features[:1])]
+    for entry, feature in work:
         path = root / entry.path.replace(FEATURE, feature)
         if entry.path == INDEX:
             rows = ["| Document | Status | Owner | Approver |", "| --- | --- | --- | --- |"]
@@ -260,6 +278,8 @@ def scaffold(root, entries, chosen, feature, dry_run):
                 write(path / ".gitkeep", "")
     if had_index and added:
         update_index(index, entries, added, dry_run)
+    if had_index:
+        report_old_index(index)
     verb = "Would create" if dry_run else "Created"
     print(f"{verb} {created} file(s), skipped {skipped} existing, in {root}")
 
@@ -274,16 +294,17 @@ def main():
     parser.add_argument("--with", dest="extras", action="append", default=[], metavar="ENTRY",
                         help="optional entry to include, by name or path (repeatable)")
     parser.add_argument("--all", action="store_true", help="include every optional entry and app")
-    parser.add_argument("--feature", metavar="NAME",
-                        help=f"specs/ folder to create (default: {FEATURE}, if specs/ has none yet)")
+    parser.add_argument("--feature", dest="features", action="append", default=[], metavar="NAME",
+                        help=f"specs/ folder to create, repeatable (default: {FEATURE}, if specs/ has none yet)")
     parser.add_argument("--dry-run", action="store_true", help="show what would be created")
     parser.add_argument("--list", action="store_true", help="list optional entries and apps, then exit")
     args = parser.parse_args()
 
     if not args.list and args.target is None:
         parser.error("target is required (or use --list)")
-    if args.feature is not None and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.feature):
-        parser.error("--feature must be a plain folder name, such as 001-login")
+    for feature in args.features:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", feature):
+            parser.error("--feature must be a plain folder name, such as 001-login")
     try:
         entries = parse(STRUCTURE.read_text(encoding="utf-8"))
         if args.list:
@@ -296,10 +317,10 @@ def main():
         if root.exists() and not root.is_dir():
             raise ValueError(f"{root} is a file, not a folder")
         specs = root / "specs"
-        if args.feature is None and specs.is_dir() and any(p.is_dir() for p in specs.iterdir()):
+        if not args.features and specs.is_dir() and any(p.is_dir() for p in specs.iterdir()):
             # Real features exist already, so do not add the placeholder one.
             chosen = [e for e in chosen if FEATURE not in e.path]
-        scaffold(root, entries, chosen, args.feature or FEATURE, args.dry_run)
+        scaffold(root, entries, chosen, args.features or [FEATURE], args.dry_run)
     except (OSError, ValueError) as error:
         sys.exit(f"error: {error}")
 

@@ -18,7 +18,7 @@ Keep this file under 200 lines and link to `docs/` for detail.
 - When you finish a draft, set its status to `Draft` in `docs/README.md`. Only a person approves a document, passes a step or waives a check. When they do, record it with their name, or "owner" if you do not know it, and the date. If they approved in advance, write "in advance". Leave anything they must judge for themselves, such as accepting a security risk, open for them.
 - If an optional document's condition becomes true, say so and suggest creating it.
 - Record each significant technical choice as a new file in `docs/04-engineering/adr/`.
-- Never commit secrets. Never deploy to production, delete data or publish a release without a person's approval.
+- Commit when a person asks you to, or has said that you may. Never commit secrets. Never deploy to production, delete data or publish a release without a person's approval.
 
 ## Build a feature
 
@@ -29,7 +29,7 @@ Work on one feature at a time, in this order:
 3. Implement the tasks and tick them off in `tasks.md`.
 4. Write automated tests that cover every acceptance criterion, and put its ID in the test's name. If the spec has a worked example, test its exact figures. Then run the built app the way a user would, not only in development mode.
 5. Review the code and its security. Fix what you find.
-6. Compare the result with `docs/03-design/SCREENS.md` and `docs/03-design/DESIGN_SYSTEM.md`.
+6. Take screenshots of the changed screens, on phone and desktop, light and dark, and look at them. Compare them with `docs/03-design/SCREENS.md` and `docs/03-design/DESIGN_SYSTEM.md`, and fix what looks wrong or unfinished.
 7. Update affected documents and `CHANGELOG.md`. Ask a person to review, then merge and deploy to staging. If there is no staging yet, ask where to host it and leave that task open.
 
 A feature is finished when its acceptance criteria pass, not when the code is written.

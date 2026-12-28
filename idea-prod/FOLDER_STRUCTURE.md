@@ -29,6 +29,7 @@ project/
 │   │   ├── METRICS.md           ● success measures and events to track
 │   │   └── PRODUCT_ROADMAP.md   ● order of web, iOS and Android releases
 │   ├── 03-design/
+│   │   ├── UX_RESEARCH.md       ● how others solve it, guidance, design decisions
 │   │   ├── USER_FLOWS.md        ● sitemap and steps for each key task
 │   │   ├── SCREENS.md           ● screens, states, platform differences
 │   │   ├── DESIGN_SYSTEM.md     ● colours, type, components, rules
@@ -63,7 +64,7 @@ project/
 │   ├── android/
 │   └── api/                     the backend (each app has its own AGENTS.md and CLAUDE.md); can come first, before any app
 ├── packages/                    ○ code shared between apps
-├── infrastructure/              ○ infrastructure defined as code
+├── infrastructure/              ○ how it is deployed: containers, settings, scripts
 └── tests/
     └── e2e/                     tests that span several apps
 ```

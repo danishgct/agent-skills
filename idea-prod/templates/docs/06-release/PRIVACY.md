@@ -14,7 +14,7 @@ What we collect and why. This feeds the public privacy policy and the app store 
 
 ## Deleting data
 
-> How a user deletes their account and data, in the app and on the web.
+> How a user deletes their account and data, in the app and on the web. Say what stays in backups and logs, and for how long. Check it in the database, not only in the interface.
 
 ## Published policy
 

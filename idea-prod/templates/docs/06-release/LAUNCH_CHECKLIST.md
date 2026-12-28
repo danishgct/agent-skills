@@ -1,12 +1,13 @@
 # Launch checklist
 
-The go or no-go list. Copy the checks for each release. Used in step 11.
+The go or no-go list. Copy the checks for each release. Used in step 11. Tick what happened on the real servers. If something only passed in a rehearsal, write "rehearsed" and leave it open.
 
 ## Quality
 
 - [ ] Critical flows pass on every platform in this release
 - [ ] Known issues are accepted in TEST_PLAN
 - [ ] Accessibility and performance checks pass
+- [ ] The design review in SCREENS has no open serious problem
 
 ## Beta
 

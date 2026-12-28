@@ -26,6 +26,8 @@ Then ask for it in your own words, such as "Use idea-prod to start a new product
 
 - `idea-prod/templates/`: the wording and prompts in each generated file. Each has the same path as in the generated project. The script fills in `{{project}}`, `{{feature}}`, `{{app}}` and `{{status_table}}`.
 - `idea-prod/FOLDER_STRUCTURE.md`: which files exist, and which are core (●) or optional (○). The script reads this tree.
+- `idea-prod/references/`: how to research, design and review an interface, and how to release. The agent reads these only for the steps that need them.
+- `idea-prod/scripts/capture.mjs`: screenshots of a web app for the design review. It needs Node.js and Playwright in the project.
 
 After a change, run `python3 idea-prod/scripts/test_scaffold.py`.
 

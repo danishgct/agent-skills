@@ -85,6 +85,24 @@ class ScaffoldTest(unittest.TestCase):
         text = self.read("docs/README.md")
         self.assertLess(text.index("/DATA_MODEL.md"), text.index("## Links"))
 
+    def test_new_row_keeps_the_order_of_the_tree(self):
+        self.run_script()
+        index = self.root / "docs/README.md"
+        text = index.read_text(encoding="utf-8")
+        index.write_text("\n".join(l for l in text.splitlines() if "UX_RESEARCH.md](" not in l) + "\n")
+        (self.root / "docs/03-design/UX_RESEARCH.md").unlink()
+        self.run_script()
+        self.assertEqual(self.read("docs/README.md"), text)
+
+    def test_names_sections_an_older_index_lacks(self):
+        self.run_script()
+        self.assertNotIn("has no section", self.run_script())
+        index = self.root / "docs/README.md"
+        text = index.read_text(encoding="utf-8").replace("## Waiting for a person\n", "")
+        index.write_text(text, encoding="utf-8")
+        self.assertIn("has no section: Waiting for a person", self.run_script())
+        self.assertEqual(index.read_text(encoding="utf-8"), text)
+
     def test_tasks_list_only_the_projects_platforms(self):
         self.run_script("--app", "ios", "--app", "api", "--feature", "001-overview")
         tasks = self.read("specs/001-overview/tasks.md")
@@ -101,6 +119,19 @@ class ScaffoldTest(unittest.TestCase):
         self.assertIn("## Web", tasks)
         self.assertIn("## Android", tasks)
         self.assertNotIn("## iOS", tasks)
+
+    def test_several_features_at_once(self):
+        self.run_script("--app", "web", "--feature", "001-overview", "--feature", "002-account")
+        folders = sorted(p.name for p in (self.root / "specs").iterdir())
+        self.assertEqual(folders, ["001-overview", "002-account"])
+        self.assertIn("# Tasks: 002-account", self.read("specs/002-account/tasks.md"))
+
+    def test_rerun_lists_only_what_is_new(self):
+        self.run_script("--app", "web")
+        output = self.run_script("--with", "RUNBOOK.md")
+        self.assertIn("RUNBOOK.md", output)
+        self.assertNotIn("PRD.md", output)
+        self.assertRegex(output, r"skipped \d+ existing")
 
     def test_tasks_keep_every_platform_until_an_app_is_chosen(self):
         self.run_script()
