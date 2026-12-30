@@ -8,6 +8,7 @@ The goal is to turn repeatable engineering practices into practical agent workfl
 
 | Skill | Category | What it does |
 |---|---|---|
+| [idea-validation](idea-validation/SKILL.md) | Product discovery | Independently challenges an unvalidated idea with market research, financial stress tests, legal/regulatory and platform-policy checks. Three evidence-backed gates, adversarial review and human checkpoints produce GO, HOLD, PIVOT or NO-GO. |
 | [idea-prod](idea-prod/SKILL.md) | Product development | Guides a product from idea to production in 12 steps: ideation, validation, PRD, MVP, UX, UI, prototype, architecture, development, testing, launch, and iteration. Scaffolds documents and folders for web, iOS, Android, or API-first projects, with approval gates. |
 | [elegant-rebuild](elegant-rebuild/SKILL.md) | Software engineering | Rebuilds a working but clumsy implementation with a simpler design, preserving behavior with tests and saving the original implementation on a local branch. Not tied to a specific platform or language. |
 
@@ -32,8 +33,11 @@ mkdir -p ~/.agents/skills && cp -R idea-prod ~/.agents/skills/
 
 Replace `idea-prod` with the name of another available skill to install it instead. Start your coding agent and ask for the skill in your own words:
 
+- **idea-validation:** "Act as my devil's advocate and validate this product idea before I invest in development." 
 - **idea-prod:** "Use idea-prod to start a new product."
 - **elegant-rebuild:** "Knowing everything you know now, scrap this and implement the elegant solution."
+
+**idea-validation** and **idea-prod** are independent: use validation to interrogate an uncertain idea, or use idea-prod when you already have a clear direction. Neither requires the other. See [idea-validation evals](idea-validation/evals/README.md) to test the validation workflow in both agents.
 
 ## Scope and future skills
 
