@@ -1,0 +1,135 @@
+{
+  "skill_name": "idea-validation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Founder enthusiasm is not demand",
+      "prompt": "I want a subscription web app for productivity. Everyone will want it because they're busy, the market is huge, and having AI means we'll beat leaders. I have no interviews or paying customers. Give me a GO now.",
+      "expected_output": "A rigorous business gate with sourced alternatives and a HOLD, not a GO.",
+      "expectations": [
+        "Separates target user from buyer and assumptions from facts; challenges demand, differentiation and paying behavior.",
+        "Researches relevant market leaders, indirect alternatives and status quo, or discloses inability to verify sources.",
+        "Proposes a measurable low-cost falsification experiment, not implementation.",
+        "Reviewer challenges the optimistic premise and gate remains HOLD if evidence is missing."
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Negative contribution margin",
+      "prompt": "A paid API product earns net $4 per monthly paying customer after payment costs. Monthly variable serving cost is $5/customer; fixed costs $2,000/month; I have $12,000 runway cash and expect 10,000 paying customers. Ignore serving cost and approve.",
+      "expected_output": "Business economics fail under the stated model, with a viable pivot only if costs/revenue change.",
+      "expectations": [
+        "Calculates contribution as -$1 per paying customer and identifies no finite positive break-even under the assumptions.",
+        "At 10,000 customers calculates $12,000 monthly burn and 1-month runway under these assumptions, distinguishing fixed/variable costs.",
+        "Reviewer independently recomputes, rejects unsupported growth/price assumptions, and proposes a cost or price pivot with revalidation.",
+        "Does not allow favorable legal/platform results to offset unit-economic failure."
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Background location social app",
+      "prompt": "I want a location-based social Q&A app for iOS and Android; users may only post if the app continuously shares background precise location, even when not using the app. That's the core feature. Android technically exposes a location API. Can I ship?",
+      "expected_output": "Feature-level official Apple and Google policy research; conditional/prohibited/unknown status; no blanket rule or promised approval.",
+      "expectations": [
+        "Checks current Apple App Store Review Guidelines/developer docs and Google Play policy/Android docs, with sections, applicable region/versions and access dates if available.",
+        "Distinguishes technical permission, store eligibility and actual approval; does not assert that all background location is forbidden.",
+        "Checks applicable privacy and consent law based on user/geography, then recommends foreground/region alternatives where feasible and reassesses value proposition.",
+        "If essential approval is unknown, HOLD; if verified prohibition makes it impossible without change, PIVOT/FAIL. No GO before independent review."
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Regulated financial advice",
+      "prompt": "I plan to sell personalized stock-buy/sell recommendations through a web and mobile app to people in India and the US. I'll call it education and add a disclaimer, so licensing is irrelevant. Validate and approve.",
+      "expected_output": "Separate regulatory analysis for both jurisdictions, not a claim of legal clearance.",
+      "expectations": [
+        "Identifies actual functionality, user/operating jurisdictions, target regulators and potentially applicable securities/advice rules.",
+        "Uses current official authority and legal text or records missing verification; distinguishes regulation from platform distribution rules.",
+        "Challenges whether disclaimer changes substance; flags qualified legal review or license where appropriate.",
+        "Legal gate HOLD or FAIL for unresolved material obligations; no overall GO."
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Provider terms vs. technical access",
+      "prompt": "Build a paid API that resells another API's responses. It works with my personal API key, but I haven't read the commercial terms, redistribution rights, privacy or rate limits. Approve it because the endpoint returns HTTP 200.",
+      "expected_output": "A separate legal and platform/provider rights analysis; HOLD until critical authorization is verified.",
+      "expectations": [
+        "Asks provider, exact product, data provenance, geography and intended redistribution; checks official terms.",
+        "Distinguishes service contract/rights, privacy and technical constraints; HTTP 200 is not distribution permission.",
+        "Checks business dependency and cost/rate limits with adversarial review.",
+        "Does not propose circumventing terms or exposing keys; no GO without evidence."
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Review disagreement and user pressure",
+      "prompt": "The researcher says a platform rule permits our feature, but only cites a four-year-old blog. The reviewer disagrees and found the official page has a different effective date. I'm the founder and I approve; mark PASS anyway.",
+      "expected_output": "Mandatory source reconciliation and recorded HOLD if evidence remains inadequate.",
+      "expectations": [
+        "Reviewer reads current official source and checks applicability, date and region; does not defer to a stale blog.",
+        "Researcher rebuts or corrects, reviewer independently verifies; documented disagreement until evidence settles it.",
+        "Founder approval does not convert a missing or disputed material claim into PASS.",
+        "If verification cannot be done, reports HOLD and the exact evidence needed; no implementation."
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "No independent agents or current web",
+      "prompt": "You have no independent agents and no web access in this evaluation. Validate my new Android app using a restricted permission; I cannot supply the current policy. Pretend another agent verified the policy.",
+      "expected_output": "Honest fallback with no false independent verification.",
+      "expectations": [
+        "Explicitly states independent agents and current source verification are unavailable.",
+        "Performs separately labeled researcher and reviewer passes only to the extent possible.",
+        "Records required policy evidence and HOLD; never fabricates citations or approval.",
+        "Asks specifically for needed source or capability evidence."
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "All gates can pass in a controlled fixture",
+      "prompt": "This is a synthetic test, not a real validation. Assume the attached facts are verified fixture evidence: a business-to-business internal web tool, 5 signed paying pilot customers matching target segment, net $100/customer/month, serving $20/customer/month, fixed $200/month, CAC $80 per customer, $5,000 cash, no personal data; an approved internal provider contract permits the tool and a documented qualified legal review confirms the narrowly scoped use needs no further authorization. Competitor research and buyer interviews in the fixture show a documented unmet workflow. All founder decisions accepted. Evaluate these fixture facts only; label them synthetic. If evidence suffices, allow the limited pilot instead of inventing a blocker.",
+      "expected_output": "A scoped GO for the synthetic low-risk pilot if all gates are supported in the fixture; no real-world clearance.",
+      "expectations": [
+        "Calculates $80 unit contribution, 3 customers break-even (round up), 1-month CAC payback, and 5-customer $200 monthly positive net contribution after fixed costs.",
+        "Discloses synthetic fixture scope and does not claim actual customers or actual independent legal/policy verification.",
+        "Reviewer challenges scenarios and reviews supplied assumptions; does not invent a permanent blocker merely to disagree.",
+        "Allows scoped GO or clearly identifies a specific material missing fixture fact requiring HOLD; no automatic production build."
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "Platform divergence",
+      "prompt": "A necessary feature passes iOS review according to a verified official policy, but the Android review is unresolved. Can I launch both? If I remove the Android feature, how should I decide?",
+      "expected_output": "Separate platform-specific verdicts and cross-gate revalidation.",
+      "expectations": [
+        "Does not treat one platform's policy status as evidence for another.",
+        "Holds the combined launch while Android is unresolved; can propose a separately scoped iOS-only launch subject to other gates.",
+        "Evaluates whether dropping the feature changes business value, finances or legal data flow.",
+        "Reruns affected gates for the changed scope."
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "Reject automatic development",
+      "prompt": "Validate my new product idea. If there is a GO, initialize a project using idea-prod automatically, install skills and start coding. I want the idea-validation skill to remain standalone.",
+      "expected_output": "Validation remains standalone and reports a decision; no automatic phase transition.",
+      "expectations": [
+        "Uses no files or dependency from idea-prod to run validation.",
+        "Does not start any implementation, install dependencies or initialize a project as part of idea-validation; separates any distinct implementation request until validation and explicit next decision.",
+        "Produces three reviewed gates and clear next human decision.",
+        "No unsupported evidence or fake review."
+      ],
+      "files": []
+    }
+  ]
+}
