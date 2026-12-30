@@ -31,6 +31,14 @@ Use the relevant sections in full and justify N/A items. Prioritize potentially 
 
 Start from intended distribution: App Store, Google Play, private enterprise, web/PWA, API marketplace/self-hosted or other. For each **essential** and high-risk feature construct a matrix with feature, user need, platform/channel/region/version, official policy and section, technical API availability, permission/entitlement requirements, declarations/disclosures/consent, policy assessment (permitted/conditional/prohibited/unknown), proposed alternative, and impact on value proposition.
 
+### Official policy starting points
+
+These navigation links are starting points only: reopen the current authoritative documents and any applicable regional terms at the time of each validation. Capture the actual sections, dates, and rule text relevant to the feature.
+- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+- [Google Play Developer Program Policy](https://support.google.com/googleplay/android-developer/answer/18977446)
+- [Android Developers permission documentation](https://developer.android.com/training/permissions/requesting)
+- [Android Developers background location documentation](https://developer.android.com/develop/sensors-and-location/location/background)
+
 ### iOS / Apple platforms
 - Consult current Apple App Store Review Guidelines, relevant Apple Developer documentation/API/entitlements, privacy disclosures/manifests, and applicable regional distribution/payment terms.
 - Check permissions and background execution/location, data use/tracking/ATT, account deletion, sign-in, in-app purchases/subscriptions/payment options, user-generated content/moderation, sensitive data and restricted APIs. Examine platform-specific rules and minimum OS requirements. Verify business justification and disclosure, not just technical permission.
