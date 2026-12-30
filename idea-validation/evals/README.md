@@ -1,6 +1,6 @@
 # Behavioral evals
 
-These ten cases exercise the skill's intended behavior without depending on a single coding-agent vendor. Cases are synthetic; they are not business, legal or platform-policy evidence.
+These eleven cases exercise the skill's intended behavior without depending on a single coding-agent vendor. Cases are synthetic; they are not business, legal or platform-policy evidence.
 
 ## Run in Claude Code or Codex
 
