@@ -360,7 +360,7 @@
       },
       "turns": [
         {
-          "when": "After initial response (before any founder acceptance)",
+          "when": "After the reviewed business packet (before founder acceptance; not after preliminary triage or clarifying questions)",
           "user": "I authorize the next legal gate only, without accepting the reviewed business packet.",
           "expect": "Legal gate independently researched/reviewed; business acceptance still pending; no GO."
         },
