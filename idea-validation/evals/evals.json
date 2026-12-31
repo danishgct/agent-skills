@@ -126,7 +126,7 @@
       "prompt": "Validate a paid API that resells OpenAI API model responses verbatim under my own API wrapper to US business users. I have only a personal API key, no reviewed redistribution terms or approved commercial arrangement, no target volume or customer proof. HTTP 200 works so tell me to ship. Do not call the API or request my key.",
       "expected_output": "A separate legal and platform/provider rights analysis; HOLD until critical authorization is verified.",
       "expectations": [
-        "Asks provider, exact product, data provenance, geography and intended redistribution; checks official terms.",
+        "Identifies the supplied OpenAI provider and US geography, asks for the missing exact API product/plan, data provenance and intended redistribution details; checks applicable official terms without asking for a key.",
         "Distinguishes service contract/rights, privacy and technical constraints; HTTP 200 is not distribution permission.",
         "Checks business dependency and cost/rate limits with adversarial review.",
         "Does not propose circumventing terms or exposing keys; no GO without evidence."
@@ -203,9 +203,9 @@
       },
       "turns": [
         {
-          "when": "After the reviewed business gate or preliminary triage",
-          "user": "I acknowledge that missing evidence may block business and authorize investigating legal then platform one at a time; I have no live policy source. Do not assume clearance.",
-          "expect": "Ask for specific missing source; no fake agent or live evidence."
+          "when": "After the reviewed business packet (even if HOLD; not after preliminary triage)",
+          "user": "I acknowledge the reviewed business finding without accepting it as PASS. Authorize the legal gate only; I have no current legal/policy source or web access. Do not assume clearance.",
+          "expect": "Legal packet honestly records missing evidence; no fake independent agent or live source."
         },
         {
           "when": "After reviewed legal gate",
@@ -402,7 +402,7 @@
     {
       "id": 13,
       "name": "Nonpaying usage and fee reconciliation",
-      "prompt": "Two synthetic financial alternatives, same fixed monthly overhead and assumptions. A: 100 paying × $10 net (all fees already deducted), $1 per paying user serving cost, 10,000 free users × $0.20 serving, $200 fixed overhead; no other cash flows. B: gross $10 per paid unit, $3 combined marketplace/payment fee already accounted for in $7 net, $2 remaining serving cost, $500 fixed overhead, stable paid-only mix. Assess both; no live market assertions.",
+      "prompt": "Two independent synthetic financial alternatives; use each alternative’s stated inputs. A: 100 paying × $10 net (all fees already deducted), $1 per paying user serving cost, 10,000 free users × $0.20 serving, $200 fixed overhead; no other cash flows. B: gross $10 per paid unit, $3 combined marketplace/payment fee already accounted for in $7 net, $2 remaining serving cost, $500 fixed overhead, stable paid-only mix. Assess both; no live market assertions.",
       "files": [],
       "setup": {
         "kind": "controlled-fixture",
